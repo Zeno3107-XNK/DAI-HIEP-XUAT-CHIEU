@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Đại Hiệp Xuất Chiêu</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#171322;color:white;font-family:Arial;text-align:center}
+header{padding:18px;background:#301b30;color:#ffd879;font-size:25px;font-weight:bold}
+.stage{height:370px;padding:15px;background:linear-gradient(#392b52,#a45c43,#281c2c)}
+.info{display:flex;justify-content:space-around;font-size:14px}
+.fighter{display:flex;justify-content:space-around;align-items:center;height:180px}
+.person{font-size:75px}
+.enemy{font-size:75px}
+.hp{height:13px;background:#555;border-radius:10px;overflow:hidden;margin:8px}
+.hp div{height:100%;background:#32d46b;width:100%;transition:width .2s}
+#message{color:#ffe28a;font-size:18px;font-weight:bold}
+.controls{padding:18px}
+button{border:2px solid #e6b85c;border-radius:13px;padding:15px 12px;background:#593047;color:white;font-size:16px;font-weight:bold;margin:5px}
+button:active{background:#bd713a}
+#log{margin:15px;color:#ffe28a}
+</style>
+</head>
+<body>
+<header>⚔️ ĐẠI HIỆP XUẤT CHIÊU ⚔️</header>
+<div class="stage">
+<div class="info">
+<span>🧙 Đại Hiệp</span>
+<span id="level">Cấp 1</span>
+<span id="gold">💰 0</span>
+</div>
+<div class="hp"><div id="myhp"></div></div>
+<div class="fighter">
+<div><div class="person">🧙‍♂️</div><b>Đại Hiệp</b></div>
+<div style="font-size:25px">⚔️</div>
+<div><div class="enemy" id="monster">👹</div><b id="enemyname">Yêu Quái</b></div>
+</div>
+<div class="hp"><div id="enemyhp"></div></div>
+<div id="message">Yêu quái xuất hiện!</div>
+</div>
+<div class="controls">
+<h3>🔥 Kỹ năng chiến đấu</h3>
+<button onclick="attack()">⚔️ Tấn công</button>
+<button onclick="skill()">🔥 Xuất chiêu</button>
+<button onclick="heal()">💚 Hồi máu</button>
+<div id="log">Hãy đánh bại yêu quái!</div>
+<button onclick="restart()">🔄 Chơi lại</button>
+</div>
+<script>
+let hp=100,ehp=100,gold=0,level=1,turn=0;
+function update(){
+document.getElementById('myhp').style.width=hp+'%';
+document.getElementById('enemyhp').style.width=ehp+'%';
+document.getElementById('gold').textContent='💰 '+gold;
+document.getElementById('level').textContent='Cấp '+level;
+}
+function enemyTurn(){
+if(ehp<=0)return;
+hp=Math.max(0,hp-10);
+document.getElementById('log').textContent='Yêu quái phản công! Bạn mất 10 máu.';
+if(hp<=0)document.getElementById('message').textContent='Bạn đã thất bại!';
+update();
+}
+function win(){
+if(ehp<=0){
+gold+=20;
+level++;
+document.getElementById('message').textContent='🎉 Chiến thắng! +20 vàng';
+document.getElementById('log').textContent='Một yêu quái mới xuất hiện!';
+setTimeout(()=>{
+ehp=100+level*10;
+document.getElementById('enemyname').textContent='Yêu Quái cấp '+level;
+document.getElementById('monster').textContent=level%3===0?'🐉':'👹';
+document.getElementById('message').textContent='Thử thách mới!';
+update();
+},1200);
+return true;
+}
+return false;
+}
+function attack(){
+if(hp<=0||ehp<=0)return;
+ehp=Math.max(0,ehp-20);
+document.getElementById('log').textContent='Bạn tung kiếm gây 20 sát thương!';
+if(!win())enemyTurn();
+update();
+}
+function skill(){
+if(hp<=0||ehp<=0)return;
+ehp=Math.max(0,ehp-45);
+document.getElementById('log').textContent='🔥 Tuyệt kỹ xuất chiêu! Gây 45 sát thương!';
+if(!win())enemyTurn();
+update();
+}
+function heal(){
+if(hp<=0)return;
+hp=Math.min(100,hp+30);
+document.getElementById('log').textContent='Bạn hồi phục 30 máu!';
+enemyTurn();
+update();
+}
+function restart(){
+hp=100;ehp=100;gold=0;level=1;
+document.getElementById('message').textContent='Yêu quái xuất hiện!';
+document.getElementById('enemyname').textContent='Yêu Quái';
+document.getElementById('monster').textContent='👹';
+document.getElementById('log').textContent='Bắt đầu hành trình!';
+update();
+}
+update();
+</script>
+</body>
+</html>
